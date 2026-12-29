@@ -25,33 +25,6 @@ SITE_URL = "https://bluesmmm.github.io"
 AUTHOR = "Xinyu (Jeff) Liu"
 EMAIL = "lxinyujeff@gmail.com"
 
-SELECTED_WORK = [
-    (
-        "jdagent",
-        "https://github.com/Bluesmmm/jdagent",
-        "Open Source",
-        "Self-hosted job-research agent built end-to-end — multi-source collection, cited company briefs, and isolated dual-layer memory.",
-    ),
-    (
-        "nano-vllm",
-        "https://github.com/Bluesmmm/nano-vllm",
-        "Study Fork",
-        "Line-by-line annotated study of minimal LLM serving internals.",
-    ),
-    (
-        "agentic-rl-rsi",
-        "https://github.com/Bluesmmm/agentic-rl-rsi",
-        "Active",
-        "Architecture notes and minimal experiments on self-improving harnesses vs. weight-level RL.",
-    ),
-    (
-        "automated-ai-research-agent",
-        "https://github.com/Bluesmmm/automated-ai-research-agent",
-        "Active",
-        "Experiment control harness with budget bounds, approval gates, and structured failure tracking.",
-    ),
-]
-
 
 def parse_frontmatter(text: str) -> tuple[dict[str, str], str]:
     if not text.startswith("---\n"):
@@ -203,7 +176,6 @@ def page_shell(
       <a class="site-title" href="/">{html.escape(AUTHOR)}</a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="/writing/"{writing_cls}>Writing</a>
-        <a href="/#work">Work</a>
         <a href="https://github.com/Bluesmmm">GitHub</a>
       </nav>
     </header>
@@ -267,21 +239,6 @@ def build_post_list_html(posts: list[dict[str, str]]) -> str:
     return '<ul class="post-list">\n' + "\n".join(items) + "\n      </ul>"
 
 
-def build_work_list_html() -> str:
-    items = []
-    for name, url, status, desc in SELECTED_WORK:
-        items.append(
-            f"""        <li class="work-item">
-          <div class="work-top">
-            <a class="work-name" href="{url}">{html.escape(name)}</a>
-            <span class="work-status">{html.escape(status)}</span>
-          </div>
-          <p class="work-desc">{html.escape(desc)}</p>
-        </li>"""
-        )
-    return '<ul class="work-list">\n' + "\n".join(items) + "\n      </ul>"
-
-
 def build_rss(posts: list[dict[str, str]]) -> str:
     items = []
     for p in posts:
@@ -337,14 +294,6 @@ def main() -> None:
           <a href="/writing/">All notes →</a>
         </div>
         {build_post_list_html(posts)}
-      </section>
-
-      <section class="section" id="work">
-        <div class="section-head">
-          <h2>Selected Work</h2>
-          <a href="https://github.com/Bluesmmm">GitHub →</a>
-        </div>
-        {build_work_list_html()}
       </section>"""
 
     (ROOT / "index.html").write_text(

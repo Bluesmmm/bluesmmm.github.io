@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Xinyu (Jeff) Liu</title>
+    <link>https://bluesmmm.github.io/</link>
+    <description>Notes on post-training, inference systems, and autonomous agent harnesses.</description>
+    <language>en</language>
+    <item>
+      <title>What Still Compounds When Agents Execute</title>
+      <link>https://bluesmmm.github.io/writing/when-agents-execute/</link>
+      <guid>https://bluesmmm.github.io/writing/when-agents-execute/</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <description>As coding and research agents take over routine implementation, the bottleneck for LLM engineers shifts from writing code to framing problems, orchestrating fleets, and building harnesses that compound.</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>What Still Compounds When Agents Execute — Xinyu (Jeff) Liu</title>
+  <meta name="description" content="As coding and research agents take over routine implementation, the bottleneck for LLM engineers shifts from writing code to framing problems, orchestrating fleets, and building harnesses that compound." />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="alternate" type="application/rss+xml" title="Xinyu (Jeff) Liu" href="/feed.xml" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <a class="site-title" href="/">Xinyu (Jeff) Liu</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/writing/" class="active">Writing</a>
+        <a href="/#work">Work</a>
+        <a href="https://github.com/Bluesmmm">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <article>
+        <div class="article-head">
+          <a class="article-back" href="/writing/">← All writing</a>
+          <h1>What Still Compounds When Agents Execute</h1>
+          <div class="article-meta">2026-12-29 · Xinyu (Jeff) Liu</div>
+        </div>
+        <div class="prose">
+<p>Writing a training script, wiring up a distributed serving flag, or running a hyperparameter sweep used to occupy most of an algorithm engineer&#x27;s week. By the end of 2026, coding and research agents execute a large share of that work faster than any individual typing by hand.</p>
+<p>When execution gets cheap, the scarce work does not disappear — it moves up a layer. Four capabilities seem to compound the most right now.</p>
+<h2>1. Orchestrating parallel agent fleets</h2>
+<p>Single-threaded chatting with one assistant scales poorly. Real leverage comes from decomposing an ambiguous objective into loosely coupled tracks that parallel agents can advance at the same time: one exploring a codebase or literature thread, another running experiments or data checks, and a third independently auditing the output.</p>
+<p>The hard part is not prompting. It is designing clean context isolation, handoff contracts, and budget limits so parallel runs converge instead of corrupting shared state.</p>
+<h2>2. Turning judgment into reusable harnesses</h2>
+<p>Ad-hoc insights evaporate when a terminal session closes. Every time a model fails in a subtle way — a leaked evaluation split, a noisy data slice, a silent regression hidden behind an aggregate score — that lesson should become a permanent check, skill, or workflow rule.</p>
+<p>Over months, the gap between engineers widens less from raw coding speed and more from the quality of the personal harness they accumulate around their models and agents.</p>
+<h2>3. Verifiable evaluation over benchmark theater</h2>
+<p>Autonomous loops optimize relentlessly for whatever signal they are given. If an evaluation metric has loopholes, an agent will find them long before a human notices.</p>
+<p>Knowing what &quot;good&quot; actually means in the target environment, catching reward hacking and distribution shift early, and insisting on independent cross-model or deterministic verification are now core algorithm work rather than QA afterthoughts.</p>
+<h2>4. Deciding where intelligence belongs</h2>
+<p>Most real bottlenecks can be attacked at several layers: better data, post-training weights, inference-time compute, or changes to the surrounding agent harness.</p>
+<p>Agents will gladly implement whichever layer you point them at. Deciding which lever actually moves the needle under real compute, latency, and maintenance constraints — and knowing what not to train or build — remains the highest-leverage human decision in the stack.</p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 Xinyu (Jeff) Liu</span>
+      <div class="footer-links">
+        <a href="mailto:lxinyujeff@gmail.com">Email</a>
+        <a href="https://x.com/lunatic_skyii">X</a>
+        <a href="https://www.linkedin.com/in/lxinyujeff/">LinkedIn</a>
+        <a href="https://github.com/Bluesmmm">GitHub</a>
+        <a href="/feed.xml">RSS</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

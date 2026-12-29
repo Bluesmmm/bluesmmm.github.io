@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-dependency static site, RSS, and GitHub README blog-card SVG generator for bluesmmm.github.io.
+"""Zero-dependency static site, RSS, and sliding-strip SVG generator for bluesmmm.github.io.
 
 Usage:
     python3 build.py
@@ -10,7 +10,7 @@ and writes:
   - writing/index.html
   - writing/<slug>/index.html
   - feed.xml
-  - assets/cards/card-<slug>.svg + card-all-writing.svg (pure-white static cards for GitHub README)
+  - assets/writing-strip.svg (pure-white seamless sliding card SVG for GitHub README)
 """
 
 from __future__ import annotations
@@ -262,54 +262,66 @@ def build_post_list_html(posts: list[dict[str, str]]) -> str:
     return '<ul class="post-list">\n' + "\n".join(items) + "\n      </ul>"
 
 
-def build_post_card_svg(p: dict[str, str], is_latest: bool) -> str:
-    """Generate a crisp pure-white borderless static card SVG (320x136) for GitHub table cells."""
-    title_lines = textwrap.wrap(p["title"], width=30)[:2]
-    summary_lines = textwrap.wrap(p["summary"], width=42)[:2]
-    if len(summary_lines) == 2 and len(p["summary"]) > 82:
-        summary_lines[1] = summary_lines[1].rstrip(" .,;:-") + "…"
+def build_writing_strip_svg(posts: list[dict[str, str]]) -> str:
+    """Generate a pure-white seamless sliding SVG card strip using SMIL animateTransform."""
+    card_w = 270
+    gap = 16
+    step = card_w + gap
+    cycle_posts = posts[:6]
+    while len(cycle_posts) < 3:
+        cycle_posts = cycle_posts + posts[:1]
+    cycle_w = len(cycle_posts) * step
+    dur = max(28, len(cycle_posts) * 9)
 
-    dot_fill = "#0969da" if is_latest else "#1f2328"
-    t1 = html.escape(title_lines[0]) if title_lines else ""
-    t2 = html.escape(title_lines[1]) if len(title_lines) > 1 else ""
-    s1 = html.escape(summary_lines[0]) if summary_lines else ""
-    s2 = html.escape(summary_lines[1]) if len(summary_lines) > 1 else ""
+    def render_card(idx_x: int, p: dict[str, str], is_latest: bool) -> str:
+        wrapped = textwrap.wrap(p["title"], width=28)[:2]
+        line1 = html.escape(wrapped[0]) if wrapped else ""
+        line2 = html.escape(wrapped[1]) if len(wrapped) > 1 else ""
+        dot_fill = "#0969da" if is_latest else "#1f2328"
+        border = "#d0d7de" if is_latest else "#eaeef2"
+        title_y1 = 49 if line2 else 57
+        line2_el = (
+            f'\n            <text x="16" y="67" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#1f2328">{line2}</text>'
+            if line2
+            else ""
+        )
+        return f"""          <g transform="translate({idx_x}, 8)">
+            <rect x="0.5" y="0.5" width="{card_w}" height="96" rx="8" fill="#ffffff" stroke="{border}"/>
+            <circle cx="18" cy="21" r="2.7" fill="{dot_fill}"/>
+            <text x="28" y="24.5" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" fill="#8c959f">{html.escape(p["date"])}</text>
+            <text x="16" y="{title_y1}" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#1f2328">{line1}</text>{line2_el}
+            <text x="16" y="86" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#0969da">Read on bluesmmm.github.io →</text>
+          </g>"""
 
-    t2_el = (
-        f'\n  <text x="10" y="61" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#1f2328">{t2}</text>'
-        if t2
-        else ""
-    )
-    sum_y1 = 83 if t2 else 71
-    s2_el = (
-        f'\n  <text x="10" y="{sum_y1 + 16}" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" fill="#57606a">{s2}</text>'
-        if s2
-        else ""
-    )
+    rendered_cards: list[str] = []
+    for copy_idx in range(2):
+        offset_base = copy_idx * cycle_w
+        for idx, p in enumerate(cycle_posts):
+            rendered_cards.append(render_card(offset_base + idx * step, p, is_latest=(idx == 0)))
 
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 136" width="320" height="136" role="img" aria-label="{html.escape(p['title'])}">
-  <rect width="320" height="136" fill="#ffffff"/>
-  <circle cx="14" cy="18" r="2.8" fill="{dot_fill}"/>
-  <text x="24" y="21.5" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#8c959f">{html.escape(p["date"])}</text>
-  <text x="10" y="43" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#1f2328">{t1}</text>{t2_el}
-  <text x="10" y="{sum_y1}" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" fill="#57606a">{s1}</text>{s2_el}
-  <text x="10" y="124" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="500" fill="#0969da">Read note →</text>
-</svg>
-"""
-    ET.fromstring(svg)
-    return svg
-
-
-def build_archive_card_svg(post_count: int) -> str:
-    """Generate a matching pure-white archive card linking to /writing/."""
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 136" width="320" height="136" role="img" aria-label="All writing on bluesmmm.github.io">
-  <rect width="320" height="136" fill="#ffffff"/>
-  <circle cx="14" cy="18" r="2.8" fill="#ffffff" stroke="#1f2328" stroke-width="1.3"/>
-  <text x="24" y="21.5" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#8c959f">ARCHIVE · {post_count} NOTES · RSS</text>
-  <text x="10" y="47" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#1f2328">All Writing</text>
-  <text x="10" y="72" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" fill="#57606a">Essays and notes on post-training,</text>
-  <text x="10" y="88" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" fill="#57606a">serving systems, and agent harnesses.</text>
-  <text x="10" y="124" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="500" fill="#0969da">bluesmmm.github.io/writing →</text>
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 112" width="880" height="112" role="img" aria-label="Recent writing sliding cards">
+  <defs>
+    <clipPath id="stripClip">
+      <rect x="0" y="0" width="880" height="112" rx="8"/>
+    </clipPath>
+    <linearGradient id="edgeL" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="edgeR" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <rect width="880" height="112" fill="#ffffff"/>
+  <g clip-path="url(#stripClip)">
+    <g>
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="-{cycle_w} 0" dur="{dur}s" repeatCount="indefinite"/>
+{chr(10).join(rendered_cards)}
+    </g>
+  </g>
+  <rect x="0" y="0" width="42" height="112" fill="url(#edgeL)"/>
+  <rect x="838" y="0" width="42" height="112" fill="url(#edgeR)"/>
 </svg>
 """
     ET.fromstring(svg)
@@ -443,20 +455,10 @@ def main() -> None:
             encoding="utf-8",
         )
 
-    # 4. RSS feed & individual static blog cards for GitHub README horizontal scroll table
+    # 4. RSS feed & GitHub README sliding writing strip SVG
     (ROOT / "feed.xml").write_text(build_rss(posts), encoding="utf-8")
-    cards_dir = ASSETS_DIR / "cards"
-    cards_dir.mkdir(exist_ok=True)
-    for idx, p in enumerate(posts):
-        (cards_dir / f"card-{p['slug']}.svg").write_text(
-            build_post_card_svg(p, is_latest=(idx == 0)),
-            encoding="utf-8",
-        )
-    (cards_dir / "card-all-writing.svg").write_text(
-        build_archive_card_svg(len(posts)),
-        encoding="utf-8",
-    )
-    print(f"Built site with {len(posts)} post(s) + {len(posts) + 1} static card SVGs.")
+    (ASSETS_DIR / "writing-strip.svg").write_text(build_writing_strip_svg(posts), encoding="utf-8")
+    print(f"Built site with {len(posts)} post(s) + assets/writing-strip.svg.")
 
 
 if __name__ == "__main__":

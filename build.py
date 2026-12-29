@@ -279,7 +279,7 @@ def main() -> None:
 
       <section class="intro">
         <h1>Xinyu (Jeff) Liu</h1>
-        <p>LLM algorithm engineer working across post-training, inference systems, and autonomous agent harnesses.</p>
+        <p>I'm currently an LLM algorithm engineer at <a href="https://github.com/zai-org">@Z.ai</a>, working across post-training, inference systems, and autonomous agent harnesses.</p>
         <p class="muted">As coding and research agents take over routine implementation, I focus on the leverage that still depends on human judgment:</p>
         <ul class="capabilities">
           <li><strong>Orchestrating agent fleets</strong> — decomposing ambiguous research and engineering goals across parallel agents with clear isolation, handoffs, and budget bounds.</li>
@@ -298,8 +298,8 @@ def main() -> None:
 
     (ROOT / "index.html").write_text(
         page_shell(
-            title=f"{AUTHOR} — Notes & Work",
-            description="LLM algorithm engineer working across post-training, inference systems, and autonomous agent harnesses.",
+            title=f"{AUTHOR} — Notes",
+            description="LLM algorithm engineer at @Z.ai working across post-training, inference systems, and autonomous agent harnesses.",
             body_html=home_body,
         ),
         encoding="utf-8",

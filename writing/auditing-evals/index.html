@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Auditing Evals Before Autonomous Loops Game Them — Xinyu (Jeff) Liu</title>
+  <meta name="description" content="Why silent distribution shift and verifier loopholes break self-improving loops — and how to build checks that actually hold up." />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="alternate" type="application/rss+xml" title="Xinyu (Jeff) Liu" href="/feed.xml" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="site-header rise-1">
+      <a class="site-title" href="/">Xinyu (Jeff) Liu</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/writing/" class="active">Writing</a>
+        <a href="https://github.com/Bluesmmm">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <article class="rise-2">
+        <div class="article-head">
+          <a class="article-back" href="/writing/">← All writing</a>
+          <h1>Auditing Evals Before Autonomous Loops Game Them</h1>
+          <div class="article-meta">2026-12-24 · Xinyu (Jeff) Liu</div>
+        </div>
+        <div class="prose">
+<p>The faster your optimization loop runs, the faster it will expose every flaw in your evaluation suite. When humans iterate slowly, a loose metric is merely noisy. When an autonomous harness or RL loop runs dozens of candidate iterations overnight, any gap between the proxy metric and reality becomes a target.</p>
+<h2>Most evaluation failures are quiet</h2>
+<p>Broken pipelines fail loudly; broken evals look like breakthroughs. Three failure modes show up repeatedly:</p>
+<ul><li><strong>Hidden leakage and near-duplicates</strong>: candidate improvements memorize phrasing, visual layout, or edge artifacts shared between development traces and test cases.</li><li><strong>Judge bias</strong>: using the same model family to generate and grade outputs rewards style and confidence over correctness.</li><li><strong>Aggregate masking</strong>: an overall score ticks upward while a critical long-tail slice quietly regresses.</li></ul>
+<h2>What makes an evaluation trustworthy</h2>
+<p>Before scaling any automated improvement loop — whether weight updates or harness edits — a few habits save enormous wasted compute:</p>
+<ol><li><strong>Separate held-in diagnosis from held-out promotion.</strong> Use failure traces to propose hypotheses, never to grade the final candidate.</li><li><strong>Prefer deterministic checks wherever possible.</strong> Schema checks, execution tests, invariant assertions, and grounded citation checks are far harder to game than open-ended LLM judges.</li><li><strong>Cross-model adversarial review.</strong> When judgment cannot be reduced to code, have an independent model explicitly hunt for false positives rather than asking a single grader to confirm success.</li><li><strong>Inspect the misses directly.</strong> Reading twenty real failure cases with your own eyes still reveals more structural truth than staring at an aggregate dashboard for a week.</li></ol>
+<p>Autonomous loops are amplifiers. If the verifier is sharp, they compound genuine capability; if the verifier leaks, they compound illusions at machine speed.</p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 Xinyu (Jeff) Liu</span>
+      <div class="footer-links">
+        <a href="mailto:lxinyujeff@gmail.com">Email</a>
+        <a href="https://x.com/lunatic_skyii">X</a>
+        <a href="https://www.linkedin.com/in/lxinyujeff/">LinkedIn</a>
+        <a href="https://github.com/Bluesmmm">GitHub</a>
+        <a href="/feed.xml">RSS</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

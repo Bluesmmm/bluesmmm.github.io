@@ -11,7 +11,7 @@
 </head>
 <body>
   <div class="container">
-    <header class="site-header">
+    <header class="site-header rise-1">
       <a class="site-title" href="/">Xinyu (Jeff) Liu</a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="/writing/">Writing</a>
@@ -20,11 +20,11 @@
     </header>
 
     <main>
-      <div class="hero-motion">
+      <div class="hero-motion rise-1">
         <img src="/assets/convergence.svg" alt="" />
       </div>
 
-      <section class="intro">
+      <section class="intro rise-2">
         <h1>Xinyu (Jeff) Liu</h1>
         <p>I'm currently an LLM algorithm engineer at <a href="https://github.com/zai-org">@Z.ai</a>, working across post-training, inference systems, and autonomous agent harnesses.</p>
         <p class="muted">As coding and research agents take over routine implementation, I focus on the leverage that still depends on human judgment:</p>
@@ -35,20 +35,52 @@
         </ul>
       </section>
 
-      <section class="section" id="writing">
+      <section class="section rise-3" id="writing">
         <div class="section-head">
           <h2>Writing</h2>
-          <a href="/writing/">All notes →</a>
-        </div>
-        <ul class="post-list">
-        <li class="post-item">
-          <div class="post-row">
-            <a class="post-link" href="/writing/when-agents-execute/">What Still Compounds When Agents Execute</a>
-            <span class="post-date">2026-12-29</span>
+          <div class="section-actions">
+            <div class="slider-controls">
+              <button class="slider-btn" id="prevBtn" type="button" aria-label="Scroll writing left">←</button>
+              <button class="slider-btn" id="nextBtn" type="button" aria-label="Scroll writing right">→</button>
+            </div>
+            <a href="/writing/">All notes →</a>
           </div>
-          <p class="post-summary">As coding and research agents take over routine implementation, the bottleneck for LLM engineers shifts from writing code to framing problems, orchestrating fleets, and building harnesses that compound.</p>
-        </li>
-      </ul>
+        </div>
+        <div class="blog-rail" id="blogRail">
+        <a class="blog-card" href="/writing/when-agents-execute/">
+          <div>
+            <div class="blog-card-top">
+              <span>2026-12-29</span>
+              <span class="blog-card-dot" aria-hidden="true"></span>
+            </div>
+            <h3>What Still Compounds When Agents Execute</h3>
+            <p>As coding and research agents take over routine implementation, the bottleneck for LLM engineers shifts from writing code to framing problems, orchestrating fleets, and building harnesses that compound.</p>
+          </div>
+          <span class="blog-card-cta">Read note →</span>
+        </a>
+        <a class="blog-card" href="/writing/harness-vs-weights/">
+          <div>
+            <div class="blog-card-top">
+              <span>2026-12-27</span>
+              <span class="blog-card-dot" aria-hidden="true"></span>
+            </div>
+            <h3>Harness vs. Weights: Where Should Intelligence Live?</h3>
+            <p>A practical decision frame for choosing between data synthesis, post-training weights, and tightening the surrounding agent harness.</p>
+          </div>
+          <span class="blog-card-cta">Read note →</span>
+        </a>
+        <a class="blog-card" href="/writing/auditing-evals/">
+          <div>
+            <div class="blog-card-top">
+              <span>2026-12-24</span>
+              <span class="blog-card-dot" aria-hidden="true"></span>
+            </div>
+            <h3>Auditing Evals Before Autonomous Loops Game Them</h3>
+            <p>Why silent distribution shift and verifier loopholes break self-improving loops — and how to build checks that actually hold up.</p>
+          </div>
+          <span class="blog-card-cta">Read note →</span>
+        </a>
+      </div>
       </section>
     </main>
 
@@ -63,5 +95,14 @@
       </div>
     </footer>
   </div>
+  <script>
+    const rail = document.getElementById('blogRail');
+    const prev = document.getElementById('prevBtn');
+    const next = document.getElementById('nextBtn');
+    if (rail && prev && next) {
+      prev.addEventListener('click', () => rail.scrollBy({ left: -300, behavior: 'smooth' }));
+      next.addEventListener('click', () => rail.scrollBy({ left: 300, behavior: 'smooth' }));
+    }
+  </script>
 </body>
 </html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Harness vs. Weights: Where Should Intelligence Live? — Xinyu (Jeff) Liu</title>
+  <meta name="description" content="A practical decision frame for choosing between data synthesis, post-training weights, and tightening the surrounding agent harness." />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="alternate" type="application/rss+xml" title="Xinyu (Jeff) Liu" href="/feed.xml" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="site-header rise-1">
+      <a class="site-title" href="/">Xinyu (Jeff) Liu</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/writing/" class="active">Writing</a>
+        <a href="https://github.com/Bluesmmm">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <article class="rise-2">
+        <div class="article-head">
+          <a class="article-back" href="/writing/">← All writing</a>
+          <h1>Harness vs. Weights: Where Should Intelligence Live?</h1>
+          <div class="article-meta">2026-12-27 · Xinyu (Jeff) Liu</div>
+        </div>
+        <div class="prose">
+<p>When an LLM system falls short in production, teams usually reach for whichever lever they know best. Modeling teams jump straight to fine-tuning; product teams keep layering prompts, tools, and heuristics around a frozen model. Both habits waste months when applied to the wrong bottleneck.</p>
+<p>A cleaner way to think about the stack is to ask <strong>where a capability naturally belongs</strong>.</p>
+<h2>Put it in the harness first when the failure is structural</h2>
+<p>Many failures that look like &quot;the model isn&#x27;t smart enough&quot; turn out to be context, state, or verification bugs:</p>
+<ul><li>Missing or noisy context fed into the window.</li><li>Ambiguous tool schemas that invite malformed calls.</li><li>No deterministic check before an agent commits a change or returns an answer.</li></ul>
+<p>Training a model to compensate for a sloppy harness is expensive and fragile. Tightening boundaries, adding structured feedback, and enforcing regression gates around a fixed model often deliver larger gains in hours rather than weeks.</p>
+<h2>Move to data and weights when the failure is perceptual or behavioral</h2>
+<p>Harnesses hit a clear ceiling when the bottleneck lives inside the model&#x27;s core representation or reasoning distribution:</p>
+<ul><li>Domain-specific visual or structured judgment that prompting cannot stabilize.</li><li>Consistent latency or token-budget requirements where long multi-step scaffolding is too slow or expensive.</li><li>Repeated error modes across diverse inputs where targeted synthetic data and post-training permanently shift the base behavior.</li></ul>
+<p>Once you can describe a failure mode cleanly enough to synthesize hard examples and verify them automatically, distilling that capability into weights compounds across every downstream workflow.</p>
+<h2>Treat the boundary as dynamic</h2>
+<p>The right split between weights and harness is not fixed. As base models improve, brittle harness workarounds should be deleted rather than preserved. Conversely, as tasks grow longer and more open-ended, new verification and coordination layers become necessary around the model.</p>
+<p>Good system judgment is mostly knowing which layer to edit next — and resisting the urge to fine-tune away a harness bug.</p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 Xinyu (Jeff) Liu</span>
+      <div class="footer-links">
+        <a href="mailto:lxinyujeff@gmail.com">Email</a>
+        <a href="https://x.com/lunatic_skyii">X</a>
+        <a href="https://www.linkedin.com/in/lxinyujeff/">LinkedIn</a>
+        <a href="https://github.com/Bluesmmm">GitHub</a>
+        <a href="/feed.xml">RSS</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
